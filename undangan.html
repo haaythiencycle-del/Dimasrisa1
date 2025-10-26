@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haaythein & Niar</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap');
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { scroll-behavior: smooth; overflow-x:hidden; font-family: 'Poppins', sans-serif; }
+    section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    section img.bg {
+      position: absolute;
+      top:0; left:0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -3;
+    }
+
+    /* Lapisan kain tipis lembut */
+    .veil {
+      position: absolute;
+      top:0; left:0;
+      width:120%;
+      height:120%;
+      background: rgba(255,255,255,0.05);
+      filter: blur(15px);
+      transform: translateX(-10%);
+      animation: wave 12s ease-in-out infinite alternate;
+      z-index: -2;
+    }
+
+    /* Lapisan kain tambahan lebih realistis */
+    .silk {
+      position: absolute;
+      top:-10%; left:-10%;
+      width:120%; height:120%;
+      background: rgba(255,255,255,0.04);
+      filter: blur(25px);
+      animation: silkMove 20s ease-in-out infinite alternate;
+      z-index: -1;
+    }
+
+    @keyframes wave {
+      0% { transform: translateX(-10%) translateY(0) rotate(0deg); }
+      50% { transform: translateX(10%) translateY(-3%) rotate(1deg); }
+      100% { transform: translateX(-10%) translateY(0) rotate(-1deg); }
+    }
+
+    @keyframes silkMove {
+      0% { transform: translateX(-10%) translateY(0) rotate(-1deg); }
+      50% { transform: translateX(10%) translateY(3%) rotate(1deg); }
+      100% { transform: translateX(-10%) translateY(0) rotate(-1deg); }
+    }
+
+    /* Efek teks muncul elegan */
+    h2, p { opacity:0; transform: translateY(30px); transition: all 1.2s ease; color:#fff; text-shadow: 0 2px 5px rgba(0,0,0,0.4);}
+    section.visible h2, section.visible p { opacity:1; transform: translateY(0); }
+
+    h2 { font-family:'Playfair Display', serif; font-size:2.2rem; }
+    p { font-size:1rem; max-width:80%; margin-top:10px; }
+
+    /* Efek bunga tambahan */
+    .bunga {
+      position:absolute;
+      width:60px;
+      opacity:0.8;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg);}
+      50% { transform: translateY(-15px) rotate(3deg);}
+      100% { transform: translateY(0) rotate(0deg);}
+    }
+
+    /* Variasi durasi */
+    .bunga:nth-child(1){ animation-duration:8s; }
+    .bunga:nth-child(2){ animation-duration:6s; }
+    .bunga:nth-child(3){ animation-duration:10s; }
+
+  </style>
+</head>
+<body>
+
+<!-- HALAMAN COVER -->
+<section id="cover">
+  <img src="img/cover.jpg" class="bg">
+  <div class="veil"></div>
+  <div class="silk"></div>
+  <h2>Haaythein & Niar</h2>
+  <p>Wedding Invitation</p>
+  <img src="img/bunga1.png" class="bunga" style="top:10%;left:8%;">
+  <img src="img/bunga2.png" class="bunga" style="bottom:12%;right:10%;">
+</section>
+
+<section id="pengantin">
+  <img src="img/pengantin.jpg" class="bg">
+  <div class="veil"></div>
+  <div class="silk"></div>
+  <h2>Dimas & Risa</h2>
+  <p>Dengan penuh cinta dan restu keluarga, kami memulai kisah baru...</p>
+  <img src="img/bunga3.png" class="bunga" style="top:15%;right:15%;">
+</section>
+
+<section id="bride">
+  <img src="img/bride.jpg" class="bg">
+  <div class="veil"></div>
+  <div class="silk"></div>
+  <h2>The Bride</h2>
+  <p>Niar — wanita lembut yang penuh prinsip dan kasih.</p>
+</section>
+
+<section id="groom">
+  <img src="img/groom.jpg" class="bg">
+  <div class="veil"></div>
+  <div class="silk"></div>
+  <h2>The Groom</h2>
+  <p>Haaythein — pria penyayang, penuh perjuangan, dan kesetiaan.</p>
+</section>
+
+<section id="lokasi">
+  <img src="img/lokasi.jpg" class="bg">
+  <div class="veil"></div>
+  <div class="silk"></div>
+  <h2>Lokasi Acara</h2>
+  <p>Tempat: [Nama Tempat]</p>
+</section>
+
+<section id="gallery">
+  <img src="img/gallery.jpg" class="bg">
+  <div class="veil"></div>
+  <div class="silk"></div>
+  <h2>Gallery</h2>
+  <p>Beberapa momen perjalanan cinta kami.</p>
+</section>
+
+<section id="story">
+  <img src="img/story.jpg" class="bg">
+  <div class="veil"></div>
+  <div class="silk"></div>
+  <h2>Love Story</h2>
+  <p>Kisah pertemuan di tempat kerja dan perjalanan tumbuh bersama...</p>
+</section>
+
+<section id="gift">
+  <img src="img/gift.jpg" class="bg">
+  <div class="veil"></div>
+  <div class="silk"></div>
+  <h2>Wedding Gift</h2>
+  <p>Bagi yang ingin memberikan tanda kasih...</p>
+</section>
+
+<section id="penutup">
+  <img src="img/penutup.jpg" class="bg">
+  <div class="veil"></div>
+  <div class="silk"></div>
+  <h2>Terima Kasih</h2>
+  <p>Dengan cinta, kami menantikan kehadiran dan doa restu Anda.</p>
+</section>
+
+<script>
+  // Animasi teks muncul saat scroll
+  const sections = document.querySelectorAll("section");
+  function checkVisible() {
+    const triggerBottom = window.innerHeight * 0.75;
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if(rect.top < triggerBottom && rect.bottom > 0){
+        sec.classList.add("visible");
+      }else{
+        sec.classList.remove("visible");
+      }
+    });
+  }
+  window.addEventListener("scroll", checkVisible);
+  window.addEventListener("load", checkVisible);
+</script>
+
+</body>
+</html>
